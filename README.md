@@ -18,4 +18,3 @@ pnpm dev
 - `pnpm preview` - preview the production build locally
 - `pnpm lint` - run ESLint
 - `pnpm format` - format with Prettier
-- `pnpm deploy` - build and deploy to Cloudflare Workers
