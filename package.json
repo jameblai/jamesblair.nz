@@ -15,32 +15,32 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/react": "^5.0.7",
+    "@astrojs/react": "^7.1.10",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^6.4.8",
+    "astro": "^7.5.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.89.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "satori": "^0.26.0",
+    "satori": "^0.64.3",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@eslint/js": "^9.39.5",
-    "@types/node": "^24.19.4",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",
-    "eslint-plugin-astro": "^1.7.0",
-    "globals": "^16.5.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
     "prettier": "^3.10.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.7.4",
-    "typescript": "^5.9.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.75.0"
   }
 }
