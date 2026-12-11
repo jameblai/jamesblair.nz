@@ -15,6 +15,5 @@ pnpm dev
 
 - `pnpm dev` - start the Astro dev server
 - `pnpm build` - type-check and build for production
-- `pnpm preview` - preview the production build locally
 - `pnpm lint` - run ESLint
 - `pnpm format` - format with Prettier
