@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { ComponentPropsWithoutRef } from "react";
-import { cn } from "@/lib/cn";
+import { cn } from "cn";
 
 export function Button({
   className,
