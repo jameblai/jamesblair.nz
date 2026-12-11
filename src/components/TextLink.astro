@@ -1,14 +1,30 @@
 ---
-interface Props {
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
   href: string;
 }
 
-const { href } = Astro.props;
+const { href, rel, target, class: className, ...rest } = Astro.props;
+const isExternal = /^https?:\/\//i.test(href);
+const resolvedTarget = target ?? (isExternal ? "_blank" : undefined);
+const relTokens = new Set((rel ?? "").split(/\s+/).filter(Boolean));
+if (resolvedTarget === "_blank") {
+  relTokens.add("noopener");
+  relTokens.add("noreferrer");
+}
+const resolvedRel = relTokens.size > 0 ? [...relTokens].join(" ") : undefined;
 ---
 
 <a
   {href}
-  class="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors duration-200 hover:decoration-primary"
+  target={resolvedTarget}
+  rel={resolvedRel}
+  class:list={[
+    "text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors duration-200 hover:decoration-primary",
+    className,
+  ]}
+  {...rest}
 >
   <slot />
 </a>

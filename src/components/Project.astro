@@ -24,7 +24,10 @@ const { project } = Astro.props;
   {!!project.links?.length && (
     <div class="flex gap-4">
       {project.links.map((link) => (
-        <TextLink href={link.href}>{link.label}</TextLink>
+        <TextLink href={link.href}>
+          {link.label}
+          <span class="sr-only"> for {project.name}</span>
+        </TextLink>
       ))}
     </div>
   )}

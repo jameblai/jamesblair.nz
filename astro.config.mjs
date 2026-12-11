@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+  site: "https://jamesblair.nz",
   output: "static",
   fonts: [
     {
