@@ -1,4 +1,4 @@
-export interface LinkItem {
+interface LinkItem {
   label: string;
   href: string;
 }
@@ -7,53 +7,57 @@ export interface Project {
   name: string;
   description: string;
   links?: LinkItem[];
-  tech?: string[];
-}
-
-export interface Hackathon {
-  event: string;
-  team?: string;
-  result?: string;
-  project: string;
-  description: string;
-  links: LinkItem[];
   tech: string[];
 }
 
-export interface Education {
+interface Education {
   degree: string;
   institution: string;
-  period?: string;
-  current?: boolean;
+  period: string;
 }
 
-export interface VolunteerRole {
+interface VolunteerRole {
   title: string;
   org: string;
-  period?: string;
-  current?: boolean;
-  description?: string;
-}
-
-export function displayPeriod(item: {
-  period?: string;
-  current?: boolean;
-}): string | undefined {
-  return item.period ?? (item.current ? "Present" : undefined);
+  period: string;
 }
 
 export const projects: Project[] = [
   {
+    name: "Huia",
+    description:
+      "Event registration and ticketing for organisations, bringing branded public pages, Stripe checkout, waitlists, email campaigns, badge printing and QR check-in into one place.",
+    links: [
+      {
+        label: "Website",
+        href: "https://huia.app",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/blairlabs/huia",
+      },
+    ],
+    tech: [
+      "TypeScript",
+      "TanStack Start",
+      "Convex",
+      "Better Auth",
+      "Stripe",
+      "Resend",
+      "Docker",
+    ],
+  },
+  {
     name: "WaiMUN",
     description:
-      "Website and registration for Interschool MUN (~80 delegates in 2024, over 120 in 2025). Sanity CMS, Airtable, and Stripe, plus tooling for event badges and personalised allocation emails.",
+      "Website and registration for Interschool MUN, handling delegate sign-ups and payments alongside tooling for event badges and personalised allocation emails.",
     links: [
       {
         label: "Website",
         href: "https://waimun.org",
       },
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/waimun-org/waimun",
       },
     ],
@@ -67,26 +71,12 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Lectern",
-    description:
-      "Event management platform for organisations, bringing publishing, registration, ticketing, check-in, participant imports, branded public pages, and printable materials into one place.",
-    tech: [
-      "TypeScript",
-      "TanStack Start",
-      "Convex",
-      "WorkOS",
-      "Stripe",
-      "Resend",
-      "React PDF",
-    ],
-  },
-  {
     name: "TimeTree",
     description:
-      "Lead developer on a UOACS × DEVS hackathon project. Maps decisions as pathways so you can see how outcomes branch.",
+      "Decision-mapping app built for the UOACS × DEVS hackathon, where I led development. It lays out choices as branching pathways so you can see how outcomes unfold.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/uoacs-devs-hackathon",
       },
       {
@@ -99,10 +89,10 @@ export const projects: Project[] = [
   {
     name: "Saku",
     description:
-      "Discord-hosted coding agent and harness in Rust with threaded conversations, file and shell tools, web search, and memory system for working on codebases away from the terminal.",
+      "Discord-hosted coding agent and harness for working on codebases away from the terminal, with threaded conversations, file and shell tools, web search and a memory system.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/saku",
       },
     ],
@@ -111,14 +101,14 @@ export const projects: Project[] = [
   {
     name: "Alien Helpdesk",
     description:
-      "Helpdesk simulator game where players answer tickets from aliens, with AI-graded user responses.",
+      "Helpdesk simulator game where you answer alien tickets, with replies graded by AI.",
     links: [
       {
         label: "Demo",
         href: "https://helpdesk.blair.nz/",
       },
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/helpdesk",
       },
     ],
@@ -127,10 +117,10 @@ export const projects: Project[] = [
   {
     name: "AnkAI",
     description:
-      "Built a study app that turns messy notes into Anki-style decks, with a collaborative, realtime editor and an AI microservice which generates structured flashcards.",
+      "Study app that turns messy notes into structured Anki-style decks, pairing a collaborative realtime editor with AI flashcard generation.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/gitgooduoa/ankai",
       },
     ],
@@ -139,67 +129,29 @@ export const projects: Project[] = [
   {
     name: "Homelab",
     description:
-      "Maintain self-hosted infrastructure for learning production-style operations, including Linux servers, Docker services, reverse proxies, backups, and home networking.",
-    tech: ["Linux", "Docker", "Caddy", "Cloudflare", "Networking", "UniFi"],
+      "Self-hosted infrastructure spanning servers, containers, reverse proxies, backups and home networking, run to practise production-style operations.",
+    tech: [
+      "NixOS",
+      "Docker",
+      "Nginx",
+      "Tailscale",
+      "Forgejo",
+      "Restic",
+      "SOPS",
+      "UniFi",
+    ],
   },
   {
     name: "Bridging Plugin",
     description:
-      "Developed a multiplayer game server plugin in Kotlin, implementing a session replay system, packet-level NMS hooks, and a persistent MariaDB database layer using Exposed and coroutines for async handling.",
+      "Multiplayer game server plugin with a session replay system, packet-level NMS hooks and an asynchronous database layer using coroutines.",
     tech: ["Kotlin", "Spigot", "Exposed", "MariaDB"],
   },
   {
     name: "PaperSpigot Patch",
     description:
-      "Identified and patched a state desync bug in PaperSpigot – out-of-range block placements were rejected without a corrective client update, causing ghost blocks. Fixed by forking the project and issuing the missing update packets.",
+      "Custom fork fixing a state desync bug where rejected out-of-range block placements left ghost blocks. It issues the missing update packets to keep the client in sync.",
     tech: ["Java", "PaperSpigot", "Minecraft", "NMS"],
-  },
-];
-
-export const hackathons: Hackathon[] = [
-  {
-    event: "DEVS x SESA Hackathon 2026",
-    team: "First Try",
-    result: "3rd place",
-    project: "Intergalactic Space Agency Helpdesk",
-    description:
-      "Built a fast-paced helpdesk game where players answer alien support tickets against the clock using an in-app reference manual. The app combines a Next.js game UI, FastAPI ticket generation, and an Express/OpenRouter semantic answer checker.",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/devsuoa/devs-sesa-beginner-hackathon-2026-first-try",
-      },
-    ],
-    tech: ["TypeScript", "Next.js", "Express", "FastAPI", "OpenRouter"],
-  },
-  {
-    event: "GDGC Hackathon 2026",
-    team: "Picasa",
-    result: "Most Promising award",
-    project: "Repstation",
-    description:
-      "Prototyped a reputation-backed marketplace for sharing items and proving trust. The app includes user accounts, marketplace listings, claims and attestations, skill proof flows, uploads, chat features and a trust-scoring model built around community verification.",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/jameblai/gdgc-hackathon",
-      },
-    ],
-    tech: ["TypeScript", "Next.js", "Drizzle ORM", "Postgres", "UploadThing"],
-  },
-  {
-    event: "WEB3UOA Hackathon 2026",
-    team: "No Clue",
-    project: "Bonus Distribution",
-    description:
-      "Created an employer dashboard for calculating and distributing employee bonuses on Base Sepolia. It pairs wallet-based onboarding, AI-assisted bonus summaries and payout history with a Foundry smart contract that transfers dNZD bonuses to employees.",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/jameblai/web3-hackathon",
-      },
-    ],
-    tech: ["TypeScript", "Hono", "TanStack Router", "SQLite", "Solidity"],
   },
 ];
 
@@ -207,8 +159,7 @@ export const education: Education[] = [
   {
     degree: "Bachelor of Science",
     institution: "University of Auckland",
-    period: "2026 – 2028 (expected)",
-    current: true,
+    period: "2026 — 2028 (expected)",
   },
 ];
 
@@ -216,6 +167,13 @@ export const volunteering: VolunteerRole[] = [
   {
     title: "Head of Operations",
     org: "WaiMUN",
-    period: "2024 – 2025",
+    period: "2024 — 2025",
   },
+];
+
+export const links: LinkItem[] = [
+  { label: "Email", href: "mailto:james@blair.nz" },
+  { label: "Twitter", href: "https://x.com/refrainsclub" },
+  { label: "GitHub", href: "https://github.com/jameblai" },
+  { label: "Forgejo", href: "https://git.blair.nz/jamesblair" },
 ];

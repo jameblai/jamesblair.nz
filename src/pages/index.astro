@@ -1,6 +1,5 @@
 ---
 import Education from "@/components/Education.astro";
-import Header from "@/components/Header.astro";
 import Intro from "@/components/Intro.astro";
 import Projects from "@/components/Projects.astro";
 import Volunteering from "@/components/Volunteering.astro";
@@ -8,14 +7,10 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout>
-  <div class="container mx-auto flex max-w-4xl flex-col p-8">
-    <Header />
-
-    <main class="flex flex-col gap-8 py-8">
-      <Intro />
-      <Projects />
-      <Education />
-      <Volunteering />
-    </main>
-  </div>
+  <main class="container mx-auto flex max-w-3xl flex-col gap-16 px-8 py-8 md:py-16 lg:py-32">
+    <Intro />
+    <Projects />
+    <Education />
+    <Volunteering />
+  </main>
 </BaseLayout>

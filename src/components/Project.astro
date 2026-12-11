@@ -1,0 +1,31 @@
+---
+import Entry from "@/components/Entry.astro";
+import Heading from "@/components/Heading.astro";
+import TextLink from "@/components/TextLink.astro";
+import type { Project } from "@/lib/me";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<Entry>
+  <Heading tag="h3">{project.name}</Heading>
+  <p>{project.description}</p>
+
+  <ul class="text-fg/60 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+    {project.tech.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  {!!project.links?.length && (
+    <div class="flex gap-4">
+      {project.links.map((link) => (
+        <TextLink href={link.href}>{link.label}</TextLink>
+      ))}
+    </div>
+  )}
+</Entry>

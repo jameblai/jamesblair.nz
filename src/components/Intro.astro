@@ -1,6 +1,29 @@
-<section>
-  <p class="text-balance">
-    Kia ora! I'm a first-year Computer Science student at The University of
-    Auckland.
+---
+import Heading from "./Heading.astro";
+import Highlight from "./Highlight.astro";
+import TextLink from "./TextLink.astro";
+import { links } from "@/lib/me";
+---
+
+<section class="flex flex-col gap-4">
+  <Heading tag="h1">
+    <span>
+      Hello, I'm <Highlight>James</Highlight>.
+    </span>
+  </Heading>
+
+  <p>
+    I build web apps that help people get work done. You can also find me
+    tinkering in my homelab, managing my own infrastructure and breaking the
+    house network in the process (sorry&nbsp;mum). Outside of programming, I
+    enjoy photography, gaming and anime.
   </p>
+
+  <ul class="flex flex-wrap gap-x-4 gap-y-1">
+    {links.map((link) => (
+      <li>
+        <TextLink href={link.href}>{link.label}</TextLink>
+      </li>
+    ))}
+  </ul>
 </section>

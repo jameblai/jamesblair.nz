@@ -1,61 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-ibm-plex-sans);
-  --font-mono: var(--font-lilex);
-  --color-bg: #101010;
-  --color-bg-elevated: #1a1a1a;
-  --color-bg-hover: #282828;
-  --color-bg-selected: #232323;
-  --color-fg: #ffffff;
-  --color-fg-muted: #a0a0a0;
-  --color-fg-dim: #7e7e7e;
-  --color-comment: #5c5c5c;
-  --color-accent: #ffc799;
-  --color-string: #99ffe4;
-  --color-error: #ff8080;
-  --color-border: #282828;
+  --font-sans: var(--font-allo);
 
-  --color-base: var(--color-bg);
-  --color-interface: var(--color-bg-elevated);
-  --color-overlay: var(--color-bg-hover);
-  --color-muted: var(--color-fg-dim);
-  --color-subtle: var(--color-fg-muted);
-  --color-text: var(--color-fg);
-  --color-hightlight-low: var(--color-bg-elevated);
-  --color-highlight-low: var(--color-bg-elevated);
-  --color-highlight-medium: var(--color-bg-selected);
-  --color-highlight-high: var(--color-bg-hover);
-  --color-coral: var(--color-error);
-  --color-salmon: var(--color-string);
-  --color-fennel: var(--color-fg-dim);
-  --color-mint: var(--color-string);
-  --color-violet: var(--color-accent);
-  --color-sky: var(--color-accent);
+  --color-bg: oklch(99% 0 none);
+  --color-fg: oklch(27% 0 none);
+  --color-primary: oklch(53% 0.2 6);
+  --color-highlight: oklch(92% 0.04 6);
+
+  --radius-md: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: oklch(19% 0 none);
+    --color-fg: oklch(93% 0 none);
+    --color-primary: oklch(76% 0.13 6);
+    --color-highlight: oklch(32% 0.06 6);
+  }
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);
-}
-
-::selection {
-  background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
-  color: var(--color-fg);
-}
-
-@keyframes vim-cursor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.vim-cursor {
-  animation: vim-cursor-blink 1s steps(1, end) infinite;
 }

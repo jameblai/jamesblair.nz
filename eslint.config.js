@@ -8,7 +8,7 @@ export default defineConfig(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
-  globalIgnores(["dist/", ".astro/", ".vercel/", "node_modules/"]),
+  globalIgnores(["dist/", ".astro/", "node_modules/"]),
   {
     files: ["**/*.{js,mjs,ts,tsx,astro}"],
     languageOptions: {
@@ -16,12 +16,6 @@ export default defineConfig(
         ...globals.browser,
         ...globals.node,
       },
-    },
-  },
-  {
-    files: ["**/*.astro"],
-    rules: {
-      "astro/no-set-html-directive": "off",
     },
   },
 );

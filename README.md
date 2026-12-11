@@ -1,6 +1,6 @@
 # jamesblair.nz
 
-Personal site built with Astro, React, and Tailwind CSS.
+Personal site built with Astro and Tailwind CSS.
 
 ## Getting Started
 
@@ -14,7 +14,7 @@ pnpm dev
 ## Scripts
 
 - `pnpm dev` - start the Astro dev server
-- `pnpm build` - type-check and build for production
-- `pnpm preview` - preview the production build locally
+- `pnpm exec astro check` - type-check the site
+- `pnpm build` - build the static site for production
 - `pnpm lint` - run ESLint
 - `pnpm format` - format with Prettier

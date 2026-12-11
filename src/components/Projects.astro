@@ -1,12 +1,14 @@
 ---
 import Heading from "@/components/Heading.astro";
-import ProjectCard from "@/components/ProjectCard.astro";
+import Project from "@/components/Project.astro";
 import { projects } from "@/lib/me";
 ---
 
-<section class="flex flex-col gap-4">
+<section class="flex flex-col gap-6">
   <Heading tag="h2">Projects</Heading>
-  <div class="grid max-w-4xl gap-4">
-    {projects.map((project) => <ProjectCard project={project} />)}
+  <div class="flex flex-col gap-10">
+    {projects.map((project) => (
+      <Project project={project} />
+    ))}
   </div>
 </section>
