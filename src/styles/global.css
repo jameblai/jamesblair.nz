@@ -11,6 +11,16 @@
   --radius-md: 1rem;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: oklch(19% 0 none);
+    --color-fg: oklch(93% 0 none);
+    --color-primary: oklch(76% 0.13 6);
+    --color-highlight: oklch(32% 0.06 6);
+  }
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);
