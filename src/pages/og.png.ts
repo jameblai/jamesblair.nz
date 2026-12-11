@@ -3,11 +3,13 @@ import type { APIRoute } from "astro";
 import satori from "satori";
 
 import alloFontDataUrl from "@/assets/allo/AlloVariable.woff2?inline";
+import avatarDataUrl from "@/assets/avatar.jpg?inline";
 import { site } from "@/lib/site";
 import globalCss from "@/styles/global.css?raw";
 
 const width = 1200;
 const height = 630;
+const avatarSize = 200;
 
 function readOgColorToken(name: "bg" | "fg" | "highlight") {
   const value = globalCss
@@ -26,6 +28,8 @@ const alloFont = Buffer.from(
 
 /** Prerender the homepage social preview using the site's Allo font and color tokens. */
 export const GET: APIRoute = async () => {
+  const highlightColor = readOgColorToken("highlight");
+
   const image = {
     type: "div",
     props: {
@@ -44,9 +48,10 @@ export const GET: APIRoute = async () => {
         props: {
           style: {
             display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 24,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 56,
             width: width - 256,
           },
           children: [
@@ -54,21 +59,49 @@ export const GET: APIRoute = async () => {
               type: "div",
               props: {
                 style: {
-                  fontSize: 80,
-                  fontWeight: 700,
-                  lineHeight: 1.1,
-                  padding: "8px 20px",
-                  borderRadius: 16,
-                  backgroundColor: readOgColorToken("highlight"),
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 24,
+                  maxWidth: 660,
                 },
-                children: site.title,
+                children: [
+                  {
+                    type: "div",
+                    props: {
+                      style: {
+                        fontSize: 80,
+                        fontWeight: 700,
+                        lineHeight: 1.1,
+                        padding: "8px 20px",
+                        borderRadius: 16,
+                        backgroundColor: highlightColor,
+                      },
+                      children: site.title,
+                    },
+                  },
+                  {
+                    type: "div",
+                    props: {
+                      style: { fontSize: 36, lineHeight: 1.4 },
+                      children: site.description,
+                    },
+                  },
+                ],
               },
             },
             {
-              type: "div",
+              type: "img",
               props: {
-                style: { fontSize: 36, lineHeight: 1.4, maxWidth: 760 },
-                children: site.description,
+                src: avatarDataUrl,
+                width: avatarSize,
+                height: avatarSize,
+                style: {
+                  borderRadius: 9999,
+                  objectFit: "cover",
+                  flexShrink: 0,
+                  border: `6px solid ${highlightColor}`,
+                },
               },
             },
           ],

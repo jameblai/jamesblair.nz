@@ -1,16 +1,39 @@
 ---
+import { Picture } from "astro:assets";
+
+import avatar from "@/assets/avatar.jpg";
+import { links } from "@/lib/me";
+
 import Heading from "./Heading.astro";
 import Highlight from "./Highlight.astro";
 import TextLink from "./TextLink.astro";
-import { links } from "@/lib/me";
 ---
 
 <section class="flex flex-col gap-4">
-  <Heading tag="h1">
-    <span>
-      Hello, I'm <Highlight>James</Highlight>.
-    </span>
-  </Heading>
+  <div class="relative flex flex-col items-start gap-4">
+    <Picture
+      src={avatar}
+      alt="James Blair"
+      width={52}
+      height={52}
+      densities={[1, 2, 3]}
+      formats={["avif"]}
+      fallbackFormat="webp"
+      quality={85}
+      loading="eager"
+      fetchpriority="high"
+      pictureAttributes={{
+        class:
+          "size-13 shrink-0 lg:absolute lg:top-1/2 lg:right-full lg:mr-5 lg:-translate-y-1/2",
+      }}
+      class="border-fg/10 size-full rounded-full border object-cover"
+    />
+    <Heading tag="h1">
+      <span>
+        Hello, I'm <Highlight>James</Highlight>
+      </span>
+    </Heading>
+  </div>
 
   <p>
     I build web apps that help people get work done. You can also find me

@@ -18,7 +18,9 @@ const imageAlt = `${title} — ${description}`;
     <meta name="description" content={description} />
     <meta name="author" content={title} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-allo" preload />
 
