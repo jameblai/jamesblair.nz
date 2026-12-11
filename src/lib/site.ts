@@ -1,5 +1,4 @@
 export const site = {
-  name: "James Blair",
   url: "https://jamesblair.nz",
   title: "James Blair",
   description:

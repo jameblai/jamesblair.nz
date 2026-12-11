@@ -1,25 +1,28 @@
 // @ts-check
-import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   output: "static",
-  integrations: [react()],
   fonts: [
     {
-      provider: fontProviders.fontsource(),
-      name: "IBM Plex Sans",
-      cssVariable: "--font-ibm-plex-sans",
-      weights: ["400 700"],
-      styles: ["normal"],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: "Lilex",
-      cssVariable: "--font-lilex",
-      weights: ["400 700"],
-      styles: ["normal"],
+      // Astro reads Allo's metrics at build time and emits an "Allo fallback"
+      // @font-face (local Arial with size-adjust and ascent/descent overrides),
+      // so text doesn't shift when the web font swaps in.
+      provider: fontProviders.local(),
+      name: "Allo",
+      cssVariable: "--font-allo",
+      fallbacks: ["sans-serif"],
+      variationSettings: '"ROND" 100',
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/allo/AlloVariable.woff2"],
+            weight: "100 900",
+            style: "normal",
+          },
+        ],
+      },
     },
   ],
   vite: {

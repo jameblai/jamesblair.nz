@@ -1,23 +1,15 @@
 @import "tailwindcss";
-@import "./allo.css";
 
 @theme {
   --font-sans: var(--font-allo);
-  --font-allo: "Allo", sans-serif;
 
   --color-bg: oklch(99% 0 none);
   --color-fg: oklch(27% 0 none);
   --color-primary: oklch(53% 0.2 6);
-  --color-badge: oklch(90% 0 none);
-  --color-border: oklch(94% 0 none);
-  --color-card: oklch(96% 0 none);
   --color-highlight: oklch(92% 0.04 6);
 
   --radius-base: 1.25rem;
-  --radius-sm: calc(var(--radius-base) * 0.6);
   --radius-md: calc(var(--radius-base) * 0.8);
-  --radius-lg: var(--radius-base);
-  --radius-xl: calc(var(--radius-base) * 1.4);
 }
 
 body {

@@ -1,23 +1,18 @@
 ---
-import Card from "@/components/Card.astro";
+import Entry from "@/components/Entry.astro";
 import Heading from "@/components/Heading.astro";
-import { displayPeriod, volunteering } from "@/lib/me";
+import { volunteering } from "@/lib/me";
 ---
 
-<section class="flex flex-col gap-4">
+<section class="flex flex-col gap-6">
   <Heading tag="h2">Volunteering</Heading>
-  <div class="grid max-w-4xl gap-4">
-    {volunteering.map((item) => {
-      const period = displayPeriod(item);
-
-      return (
-        <Card>
-          <Heading tag="h3">{item.title}</Heading>
-          <p>{item.org}</p>
-          {period && <p class="text-subtle text-sm">{period}</p>}
-          {item.description?.trim() && <p>{item.description}</p>}
-        </Card>
-      );
-    })}
+  <div class="flex max-w-4xl flex-col gap-10">
+    {volunteering.map((item) => (
+      <Entry>
+        <Heading tag="h3">{item.title}</Heading>
+        <p>{item.org}</p>
+        <p class="text-fg/80 text-sm">{item.period}</p>
+      </Entry>
+    ))}
   </div>
 </section>
