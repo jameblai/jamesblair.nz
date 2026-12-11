@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: "24"
       - uses: pnpm/action-setup@v4
+        with:
+          cache: true
       - run: pnpm install --frozen-lockfile && pnpm build
       - uses: ayeressian/bunnycdn-storage-deploy@251c77f4b9e7e683ad00086de2bef5770c3386b2
         with:
