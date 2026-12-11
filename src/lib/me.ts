@@ -53,7 +53,7 @@ export const projects: Project[] = [
         href: "https://waimun.org",
       },
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/waimun-org/waimun",
       },
     ],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
       "Lead developer on a UOACS × DEVS hackathon project. Maps decisions as pathways so you can see how outcomes branch.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/uoacs-devs-hackathon",
       },
       {
@@ -102,7 +102,7 @@ export const projects: Project[] = [
       "Discord-hosted coding agent and harness in Rust with threaded conversations, file and shell tools, web search, and memory system for working on codebases away from the terminal.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/saku",
       },
     ],
@@ -118,7 +118,7 @@ export const projects: Project[] = [
         href: "https://helpdesk.blair.nz/",
       },
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/helpdesk",
       },
     ],
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       "Built a study app that turns messy notes into Anki-style decks, with a collaborative, realtime editor and an AI microservice which generates structured flashcards.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/gitgooduoa/ankai",
       },
     ],
@@ -166,7 +166,7 @@ export const hackathons: Hackathon[] = [
       "Built a fast-paced helpdesk game where players answer alien support tickets against the clock using an in-app reference manual. The app combines a Next.js game UI, FastAPI ticket generation, and an Express/OpenRouter semantic answer checker.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/devsuoa/devs-sesa-beginner-hackathon-2026-first-try",
       },
     ],
@@ -181,7 +181,7 @@ export const hackathons: Hackathon[] = [
       "Prototyped a reputation-backed marketplace for sharing items and proving trust. The app includes user accounts, marketplace listings, claims and attestations, skill proof flows, uploads, chat features and a trust-scoring model built around community verification.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/gdgc-hackathon",
       },
     ],
@@ -195,7 +195,7 @@ export const hackathons: Hackathon[] = [
       "Created an employer dashboard for calculating and distributing employee bonuses on Base Sepolia. It pairs wallet-based onboarding, AI-assisted bonus summaries and payout history with a Foundry smart contract that transfers dNZD bonuses to employees.",
     links: [
       {
-        label: "GitHub",
+        label: "Source",
         href: "https://github.com/jameblai/web3-hackathon",
       },
     ],

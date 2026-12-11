@@ -1,0 +1,35 @@
+---
+import Heading from "@/components/Heading.astro";
+import type { Project } from "@/lib/me";
+import ButtonLink from "./ButtonLink.astro";
+import Card from "./Card.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<Card>
+  <Heading tag="h3">{project.name}</Heading>
+  <p>{project.description}</p>
+
+  {!!project.tech?.length && (
+    <ul class="flex flex-wrap gap-1">
+      {project.tech.map((item) => (
+        <li class="bg-badge px-2 py-1 text-xs transition-colors duration-200 rounded-full">
+          {item}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {!!project.links?.length && (
+    <div class="mt-auto flex gap-1">
+      {project.links.map((link) => (
+        <ButtonLink href={link.href}>{link.label}</ButtonLink>
+      ))}
+    </div>
+  )}
+</Card>
