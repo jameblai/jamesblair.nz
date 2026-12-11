@@ -26,7 +26,7 @@ export const projects: Project[] = [
   {
     name: "Huia",
     description:
-      "Event management platform for organisations, bringing branded public pages, registration, ticketing, check-in and printable materials into one place.",
+      "Event registration and ticketing for organisations, bringing branded public pages, Stripe checkout, waitlists, email campaigns, badge printing and QR check-in into one place.",
     links: [
       {
         label: "Website",
@@ -41,10 +41,10 @@ export const projects: Project[] = [
       "TypeScript",
       "TanStack Start",
       "Convex",
-      "WorkOS",
+      "Better Auth",
       "Stripe",
       "Resend",
-      "React PDF",
+      "Docker",
     ],
   },
   {
@@ -130,7 +130,16 @@ export const projects: Project[] = [
     name: "Homelab",
     description:
       "Self-hosted infrastructure spanning servers, containers, reverse proxies, backups and home networking, run to practise production-style operations.",
-    tech: ["Linux", "Docker", "Caddy", "Cloudflare", "Networking", "UniFi"],
+    tech: [
+      "NixOS",
+      "Docker",
+      "Nginx",
+      "Tailscale",
+      "Forgejo",
+      "Restic",
+      "SOPS",
+      "UniFi",
+    ],
   },
   {
     name: "Bridging Plugin",
@@ -160,4 +169,11 @@ export const volunteering: VolunteerRole[] = [
     org: "WaiMUN",
     period: "2024 — 2025",
   },
+];
+
+export const links: LinkItem[] = [
+  { label: "Email", href: "mailto:james@blair.nz" },
+  { label: "Twitter", href: "https://x.com/refrainsclub" },
+  { label: "GitHub", href: "https://github.com/jameblai" },
+  { label: "Forgejo", href: "https://git.blair.nz/jamesblair" },
 ];
