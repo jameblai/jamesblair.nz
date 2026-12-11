@@ -15,7 +15,7 @@ export function Button({
         className,
       )}
     >
-      <span className="font-mono font-medium">{children}</span>{" "}
+      <span className="font-medium">{children}</span>{" "}
       <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
     </button>
   );

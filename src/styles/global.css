@@ -1,13 +1,15 @@
 @import "tailwindcss";
+@import "./allo.css";
 
 @theme {
-  --font-sans: var(--font-ibm-plex-sans);
-  --font-mono: var(--font-lilex);
+  --font-sans: var(--font-allo);
   --color-bg: #f0f0f0;
   --color-fg: #1b1b1b;
+  --font-allo: "Allo", sans-serif;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);
 }
+
