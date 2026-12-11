@@ -8,8 +8,7 @@
   --color-primary: oklch(53% 0.2 6);
   --color-highlight: oklch(92% 0.04 6);
 
-  --radius-base: 1.25rem;
-  --radius-md: calc(var(--radius-base) * 0.8);
+  --radius-md: 1rem;
 }
 
 body {

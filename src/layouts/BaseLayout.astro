@@ -4,7 +4,7 @@ import { Font } from "astro:assets";
 import { site } from "@/lib/site";
 import "@/styles/global.css";
 
-const { title, description } = site;
+const { title, description, locale, twitterHandle } = site;
 const canonicalUrl = new URL(Astro.url.pathname, site.url).toString();
 const ogImageUrl = new URL(site.ogImagePath, site.url).toString();
 const imageAlt = `${title} — ${description}`;
@@ -16,11 +16,14 @@ const imageAlt = `${title} — ${description}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="author" content={title} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-allo" preload />
 
+    <meta property="og:site_name" content={title} />
+    <meta property="og:locale" content={locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -31,9 +34,11 @@ const imageAlt = `${title} — ${description}`;
     <meta property="og:image:alt" content={imageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={twitterHandle} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <title>{title}</title>
   </head>
