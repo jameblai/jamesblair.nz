@@ -48,6 +48,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "Verbs",
+    description:
+      "Broker and SDK for connecting AI assistants and scripts to Linux desktop apps with type-safe actions. It prompts you before an assistant connects or runs anything high-risk.",
+    links: [
+      {
+        label: "Website",
+        href: "https://verbs.blair.nz",
+      },
+      {
+        label: "Source",
+        href: "https://git.blair.nz/jamesblair/verbs",
+      },
+    ],
+    tech: ["Rust", "TypeScript", "D-Bus", "GTK 4", "MCP"],
+  },
+  {
     name: "WaiMUN",
     description:
       "Website and registration for Interschool MUN, handling delegate sign-ups and payments alongside tooling for event badges and personalised allocation emails.",
